@@ -48,42 +48,13 @@
 
 本实验使用 UCI HAR Dataset。数据集由智能手机内置的加速度计和陀螺仪采集得到，目标是根据传感器统计特征识别人体活动类别。
 
-代码默认的数据集路径为：
-
-```text
-../../UCI HAR Dataset
-```
-
-因此，若从 `分类模型` 或 `结果可视化` 文件夹中的脚本运行程序，建议保持如下目录关系：
-
-```text
-UCI-HAR_PCA-LDA-RBF-SVM
-├── UCI HAR Dataset
-└── 代码
-    ├── 分类模型
-    └── 结果可视化
-```
-
-其中，`UCI HAR Dataset` 文件夹应包含原始数据集中的 `train`、`test`、`features.txt`、`activity_labels.txt` 等文件。
+数据集可以在https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones下载。
 
 ## 3. 分类模型代码
 
 ### 3.1 PCA_RBF_SVM.py
 
-该脚本实现 PCA 降维后结合 RBF-SVM 分类器的人体活动识别实验。主要流程包括：
-
-1. 读取 UCI HAR Dataset 的训练集和测试集；
-2. 使用 `StandardScaler` 对 561 维特征进行标准化；
-3. 对标准化后的特征进行 PCA 降维；
-4. 基于降维结果训练 RBF-SVM 分类器；
-5. 在测试集上计算分类性能指标。
-
-输出指标包括：
-
-- Accuracy
-- Precision
-- Recall
-- F1-score
+该脚本实现 PCA 降维后结合 RBF-SVM 分类器的人体活动识别实验。
 
 对应结果文件：
 
@@ -93,14 +64,7 @@ UCI-HAR_PCA-LDA-RBF-SVM
 
 ### 3.2 PCA_LDA_RBF_SVM.py
 
-该脚本实现 PCA + LDA 降维后结合 RBF-SVM 分类器的人体活动识别实验。主要流程包括：
-
-1. 读取训练集和测试集；
-2. 对原始 561 维特征进行标准化；
-3. 使用 PCA 将特征降维至指定维度；
-4. 在 PCA 结果基础上使用 LDA 进一步增强类别可分性；
-5. 使用 RBF-SVM 完成分类训练与测试；
-6. 输出不同 PCA 维度下的分类评价指标。
+该脚本实现 PCA + LDA 降维后结合 RBF-SVM 分类器的人体活动识别实验。
 
 该方案用于验证：相比单独使用 PCA，加入 LDA 后可以进一步利用类别标签信息，使降维空间中的不同活动类别更加可分，从而提升分类模型的整体表现。
 
@@ -199,15 +163,6 @@ UCI-HAR_PCA-LDA-RBF-SVM
 
 该脚本用于绘制 PCA + LDA + RBF-SVM 相较于 PCA + RBF-SVM 的分类性能增量图。脚本分别针对四个评价指标绘制改进前曲线、改进后曲线以及二者之间的增量阴影区域。
 
-生成图片：
-
-```text
-结果可视化/figures/Improvement_Accuracy.png
-结果可视化/figures/Improvement_Precision.png
-结果可视化/figures/Improvement_Recall.png
-结果可视化/figures/Improvement_F1_score.png
-```
-
 该组图用于直观展示 PCA + LDA 方案在不同 PCA 维度下对 RBF-SVM 分类性能的提升效果。
 
 ## 5. 运行环境
@@ -235,25 +190,6 @@ pip install numpy pandas matplotlib scikit-learn
 cd 代码/分类模型
 python PCA_RBF_SVM.py
 python PCA_LDA_RBF_SVM.py
-```
-
-或运行可视化脚本：
-
-```bash
-cd 代码/结果可视化
-python Nested_and_Distributuin.py
-python Feature_Density.py
-python Interval_Counts.py
-python PCA_Explained_Var.py
-python PCA_Space.py
-python PCA_LDA_Space.py
-python Improvement_Area.py
-```
-
-运行后，分类模型结果会保存为 CSV 文件，可视化结果会保存到：
-
-```text
-代码/结果可视化/figures
 ```
 
 ## 7. 实验结果概述
